@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://cxcc7e3a6pmj8"]
+
+[ext_resource type="Script" uid="uid://cf1vu3p7n357l" path="res://src/we/we_loader.gd" id="2_2hkg8"]
+[ext_resource type="Script" uid="uid://cls6w15x64ydg" path="res://src/render/scene.gd" id="2_6xffl"]
+
+[sub_resource type="Environment" id="Environment_nbemg"]
+background_mode = 3
+glow_intensity = 8.0
+glow_strength = 2.0
+glow_bloom = 0.58
+
+[node name="Root" type="Node"]
+
+[node name="WELoader" type="Node" parent="." node_paths=PackedStringArray("scene")]
+script = ExtResource("2_2hkg8")
+scene = NodePath("../Scene")
+
+[node name="Scene" type="Node3D" parent="."]
+script = ExtResource("2_6xffl")
+
+[node name="Camera3D" type="Camera3D" parent="Scene"]
+projection = 1
+current = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Scene"]
+environment = SubResource("Environment_nbemg")
